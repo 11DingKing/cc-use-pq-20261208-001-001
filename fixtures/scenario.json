@@ -1,0 +1,17 @@
+{
+  "segments": [
+    {"id": "ridge", "stations": ["north-gate", "village-square"]},
+    {"id": "valley", "stations": ["visitor-centre"]}
+  ],
+  "issuer": {"id": "road-desk", "segments": ["ridge"]},
+  "firstNotice": {
+    "heading": "山脊廊道路况",
+    "message": "北门施工，请经村口步道绕行。",
+    "severity": "caution"
+  },
+  "updatedNotice": {
+    "heading": "山脊廊道路况更新",
+    "message": "北门临时关闭，请按村口指引绕行。",
+    "severity": "closure"
+  }
+}
