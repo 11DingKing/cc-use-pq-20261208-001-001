@@ -30,6 +30,21 @@ const schema = configTable + `
     singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
     last_seen TEXT NOT NULL
   ) STRICT;
+
+  CREATE TABLE handovers (
+    handover_id TEXT PRIMARY KEY,
+    topic TEXT NOT NULL,
+    grantor TEXT NOT NULL,
+    successor TEXT NOT NULL,
+    successor_public_key TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (role IN ('continue', 'exit', 'join')),
+    scope TEXT NOT NULL,
+    granted_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    document TEXT NOT NULL UNIQUE,
+    digest TEXT NOT NULL UNIQUE,
+    received_at TEXT NOT NULL
+  ) STRICT;
 `;
 
 export function openPanel(path) {

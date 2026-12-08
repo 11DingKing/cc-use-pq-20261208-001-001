@@ -27,7 +27,10 @@ function recordRelease(db, command, sequence, digest) {
       head_issued = excluded.head_issued, head_action = excluded.head_action
   `).run(command.topic, command.issuer, command.audience.kind, command.audience.id,
     sequence, command.issuedAt, command.action);
-  db.prepare('INSERT INTO releases VALUES (?, ?, ?, ?, ?, ?, ?)').run(
+  db.prepare(`
+    INSERT INTO releases (topic, sequence, request_id, request_digest, issued_at, expires_at, action)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(
     command.topic, sequence, command.requestId, digest, command.issuedAt, command.expiresAt, command.action
   );
 }

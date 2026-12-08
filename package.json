@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test",
     "build": "node scripts/check-source.js",
-    "acceptance": "node scripts/acceptance.js"
+    "acceptance": "node scripts/acceptance.js",
+    "acceptance:handover": "node scripts/handover-acceptance.js"
   }
 }
